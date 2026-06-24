@@ -122,5 +122,12 @@
 
     <audio id="audio-player"></audio>
     <script src="app.js"></script>
+    <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('Скрипт офлайн-режима успешно запущен!'))
+      .catch((err) => console.log('Ошибка запуска скрипта:', err));
+  }
+</script>
 </body>
 </html>
