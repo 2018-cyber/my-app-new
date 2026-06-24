@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <link rel="manifest" href="./manifest.json">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Мой Оффлайн Плеер</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#121212">
+</head>
+<body>
+    <div class="container">
+        <!-- Боковое / Нижнее меню -->
+        <aside class="sidebar">
+            <div class="logo">MyMusic</div>
+            <nav>
+                <button class="nav-btn active" onclick="showScreen('home')">🏠 Главная</button>
+                <button class="nav-btn" onclick="openFavorites()">💚 Любимые</button>
+                <button class="nav-btn" onclick="showScreen('upload')" style="color: #1ed760;">➕ Добавить</button>
+            </nav>
+        </aside>
+
+        <!-- Главный контент -->
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="back-btn" onclick="goBack()">⬅ Назад</button>
+            </header>
+            
+            <!-- ЭКРАН 1: Главная -->
+            <div id="screen-home" class="screen">
+                <h2>Исполнители</h2>
+                <div class="grid" id="artists-list"></div>
+            </div>
+
+            <!-- ЭКРАН 2: Страница исполнителя -->
+            <div id="screen-artist" class="screen hidden">
+                <div class="artist-hero">
+                    <div class="default-avatar">🎵</div>
+                    <h1 id="artist-name">Исполнитель</h1>
+                </div>
+                <h2>Альбомы</h2>
+                <div class="grid" id="artist-albums"></div>
+            </div>
+
+            <!-- ЭКРАН 3: Страница альбома -->
+            <div id="screen-album" class="screen hidden">
+                <div class="album-header">
+                    <img id="album-cover-view" src="" alt="Обложка">
+                    <div class="album-details">
+                        <span>АЛЬБОМ</span>
+                        <h1 id="album-title-view">Название</h1>
+                        <p id="album-artist-view">Автор</p>
+                    </div>
+                </div>
+                <div class="tracks-list" id="album-tracks"></div>
+            </div>
+
+            <!-- ЭКРАН 4: Любимые треки -->
+            <div id="screen-favorites" class="screen hidden">
+                <div class="album-header">
+                    <div class="fav-big-icon">💚</div>
+                    <div class="album-details">
+                        <span>ПЛЕЙЛИСТ</span>
+                        <h1>Любимые треки</h1>
+                    </div>
+                </div>
+                <div class="tracks-list" id="favorites-tracks"></div>
+            </div>
+
+            <!-- ЭКРАН 5: Загрузка через телефон -->
+            <div id="screen-upload" class="screen hidden">
+                <h2>Загрузить треки в память</h2>
+                <div class="upload-form">
+                    <label>Исполнитель:</label>
+                    <input type="text" id="form-artist" placeholder="Playboi Carti">
+
+                    <label>Название альбома:</label>
+                    <input type="text" id="form-album" placeholder="Unreleased Carti">
+
+                    <label>Обложка альбома:</label>
+                    <input type="file" id="form-cover" accept="image/*">
+
+                    <label>Выбрать аудио файлы (mp3):</label>
+                    <input type="file" id="form-tracks" accept="audio/mp3" multiple>
+
+                    <button id="upload-submit-btn" onclick="handleFormUpload()">🚀 Сохранить в телефон</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Панель плеера -->
+    <footer class="player-bar">
+        <div class="now-playing">
+            <img id="current-cover" src="" alt="🎵" class="mini-cover">
+            <div class="track-info">
+                <span id="current-title">Не выбрано</span>
+                <span id="current-artist">-</span>
+            </div>
+            <button id="like-btn" class="player-action-btn" onclick="toggleLikeCurrent()">🤍</button>
+        </div>
+        <div class="player-controls">
+            <div class="buttons">
+                <button id="shuffle-btn" onclick="toggleShuffle()">🔀</button>
+                <button onclick="prevTrack()">⏮</button>
+                <button id="play-btn" onclick="togglePlay()">▶</button>
+                <button onclick="nextTrack()">⏭</button>
+                <button id="repeat-btn" onclick="toggleRepeat()">🔁</button>
+            </div>
+            <div class="progress-container">
+                <span id="time-current">0:00</span>
+                <input type="range" id="progress-bar" value="0" max="100">
+                <span id="time-total">0:00</span>
+            </div>
+        </div>
+        <div class="volume-control">
+            <span>🔊</span>
+            <input type="range" id="volume-bar" value="100" max="100">
+        </div>
+    </footer>
+
+    <audio id="audio-player"></audio>
+    <script src="app.js"></script>
+</body>
+</html>
